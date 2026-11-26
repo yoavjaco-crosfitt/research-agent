@@ -7,6 +7,7 @@ tool), synthesizes what it finds, and writes a cited Markdown report.
 
 import argparse
 import datetime
+import os
 import re
 import sys
 from pathlib import Path
@@ -157,6 +158,13 @@ def main() -> int:
         "--output", type=Path, default=None, help="Output .md path (default: reports/<slug>.md)"
     )
     args = parser.parse_args()
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print(
+            "\nNo ANTHROPIC_API_KEY set. Export a valid API key and try again.",
+            file=sys.stderr,
+        )
+        return 1
 
     try:
         client = anthropic.Anthropic()
